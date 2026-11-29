@@ -9,8 +9,8 @@ import '../controller/dashboard_controller.dart';
 
 class DashboardPage extends StatefulWidget {
   static const routeName = '/dashboard';
-   int selectedIndex;
-   DashboardPage({super.key, this.selectedIndex = 0});
+  final int selectedIndex;
+  const DashboardPage({super.key, this.selectedIndex = 0});
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -18,8 +18,11 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> {
   late DashboardController dashboardController;
+  late int _selectedIndex;
+
   @override
   void initState() {
+    _selectedIndex = widget.selectedIndex;
     if (Get.isRegistered<DashboardController>()) {
       dashboardController = Get.find();
     } else {
@@ -40,7 +43,7 @@ class _DashboardPageState extends State<DashboardPage> {
           footerItem('Add Page'.tr, Icons.add_card_outlined, 2),
           footerItem('profile'.tr, Icons.account_circle_outlined, 3),
         ],
-        currentIndex: widget.selectedIndex,
+        currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         showSelectedLabels: false,
         type: BottomNavigationBarType.fixed,
@@ -50,7 +53,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       body: SafeArea(
         child: IndexedStack(
-          index: widget.selectedIndex,
+          index: _selectedIndex,
           children: [const HomePage(), Container(), Container(), const ProfilePage()],
         ),
       ),
@@ -72,7 +75,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 width: 30,
                 child: Icon(
                   icon,
-                  color: widget.selectedIndex == i
+                  color: _selectedIndex == i
                       ? AppColors.kPrimary
                       : Theme.of(context).colorScheme.onSurface,
                 ),
@@ -82,7 +85,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 child: Text(
                   tr,
                   style: AppFonts.styleWithGilroyRegularText(
-                    color: widget.selectedIndex == i
+                    color: _selectedIndex == i
                         ? AppColors.kPrimary
                         : Theme.of(context).colorScheme.onSurface,
                     fSize: FontSizeValue.fontSize13,
@@ -101,7 +104,7 @@ class _DashboardPageState extends State<DashboardPage> {
     } else if (index == 2) {
       //shoperController.getMyCoCart();
     }
-    widget.selectedIndex = index;
+    _selectedIndex = index;
     setState(() {});
   }
 }
