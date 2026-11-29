@@ -57,7 +57,7 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  footerItem(String tr, IconData icon, int i) {
+  BottomNavigationBarItem footerItem(String tr, IconData icon, int i) {
     return BottomNavigationBarItem(
       backgroundColor: Theme.of(context).colorScheme.surface,
       icon: Container(

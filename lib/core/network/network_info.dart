@@ -12,20 +12,8 @@ class NetworkInfoImpl implements NetworkInfo {
   @override
   Future<bool> isConnected() async {
     // TODO: implement isConnected
-    var connectivityResult = await connectivity.checkConnectivity();
-    switch (connectivityResult) {
-      case ConnectivityResult.mobile:
-        {
-          return true;
-        }
-      case ConnectivityResult.wifi:
-        {
-          return true;
-        }
-      default:
-        {
-          return false;
-        }
-    }
+    final connectivityResult = await connectivity.checkConnectivity();
+    return connectivityResult.contains(ConnectivityResult.mobile) ||
+        connectivityResult.contains(ConnectivityResult.wifi);
   }
 }
