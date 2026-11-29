@@ -39,7 +39,7 @@ class OnBoardingController extends GetxController {
         changeLanguage(locale);
       } else {
         var locale = const Locale('en');
-
+        changeLanguage(locale);
         // _helper.changeLanguage(locale);
       }
 
